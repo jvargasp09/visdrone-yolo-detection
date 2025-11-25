@@ -132,6 +132,13 @@ def generate_yaml():
 if __name__ == "__main__":
     print("Converting VisDrone dataset to YOLO format...")
 
+    # Clean output folder
+    if os.path.exists(YOLO_DIR):
+        print("Cleaning old YOLO dataset...")
+        shutil.rmtree(YOLO_DIR)
+
+    os.makedirs(YOLO_DIR, exist_ok=True)
+
     for split, folder in SPLITS.items():
         process_split(split, folder)
 
