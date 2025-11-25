@@ -6,15 +6,10 @@ import cv2
 DATASET_DIR = "data/yolo"
 SPLIT = "train"   # change to "val" or "test" if needed
 
-# Class names (must match your dataset.yaml)
+# Class names (must match dataset.yaml)
 CLASS_NAMES = [
-    "pedestrian",
-    "people",
-    "car",
-    "van",
-    "truck",
-    "bus",
-    "motor"
+    "person",
+    "vehicle"
 ]
 
 

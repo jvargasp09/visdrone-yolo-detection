@@ -16,12 +16,12 @@ SPLITS = {
 # Class mapping (VisDrone categories 1–10 to YOLO 0–9)
 CLASS_MAPPING = {
     0: 0,   # pedestrian
-    1: 1,   # people
-    3: 2,   # car
-    4: 3,   # van
-    5: 4,   # truck
-    8: 5,   # bus
-    9: 6,   # motor
+    1: 0,   # people
+    3: 1,   # car
+    4: 1,   # van
+    5: 1,   # truck
+    8: 1,   # bus
+    9: 1,   # motor
 }
 
 
@@ -37,10 +37,12 @@ def convert_annotation(input_file, image_w, image_h):
             y = float(items[1])
             w = float(items[2])
             h = float(items[3])
-            cls_id = int(items[5]) - 1  # VisDrone categories start at 1
+            visdrone_cls_id = int(items[5]) - 1  # VisDrone categories start at 1
 
-            if cls_id not in CLASS_MAPPING:
+            if visdrone_cls_id not in CLASS_MAPPING:
                 continue
+
+            yolo_cls_id = CLASS_MAPPING[visdrone_cls_id]
 
             x_center = (x + w / 2) / image_w
             y_center = (y + h / 2) / image_h
@@ -48,7 +50,7 @@ def convert_annotation(input_file, image_w, image_h):
             h_norm = h / image_h
 
             yolo_annotations.append(
-                f"{cls_id} {x_center:.6f} {y_center:.6f} {w_norm:.6f} {h_norm:.6f}"
+                f"{yolo_cls_id} {x_center:.6f} {y_center:.6f} {w_norm:.6f} {h_norm:.6f}"
             )
     
     return yolo_annotations
@@ -108,13 +110,8 @@ def generate_yaml():
         test: test/images
 
         names:
-        0: pedestrian
-        1: people
-        2: car
-        3: van
-        4: truck
-        5: bus
-        6: motor
+        0: person   
+        1: vehicle
         """
 
     with open("data/yolo/dataset.yaml", "w") as f:
