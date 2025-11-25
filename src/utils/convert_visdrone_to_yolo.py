@@ -17,14 +17,11 @@ SPLITS = {
 CLASS_MAPPING = {
     0: 0,   # pedestrian
     1: 1,   # people
-    2: 2,   # bicycle
-    3: 3,   # car
-    4: 4,   # van
-    5: 5,   # truck
-    6: 6,   # tricycle
-    7: 7,   # awning-tricycle
-    8: 8,   # bus
-    9: 9,   # motor
+    3: 2,   # car
+    4: 3,   # van
+    5: 4,   # truck
+    8: 5,   # bus
+    9: 6,   # motor
 }
 
 
@@ -113,14 +110,11 @@ def generate_yaml():
         names:
         0: pedestrian
         1: people
-        2: bicycle
-        3: car
-        4: van
-        5: truck
-        6: tricycle
-        7: awning-tricycle
-        8: bus
-        9: motor
+        2: car
+        3: van
+        4: truck
+        5: bus
+        6: motor
         """
 
     with open("data/yolo/dataset.yaml", "w") as f:
