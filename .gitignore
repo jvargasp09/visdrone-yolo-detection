@@ -5,3 +5,4 @@ __pycache__/
 models/
 results/
 data/raw/
+data/yolo/
