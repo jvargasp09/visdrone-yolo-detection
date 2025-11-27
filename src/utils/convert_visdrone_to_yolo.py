@@ -102,17 +102,18 @@ def process_split(split_name, folder_name):
 
 
 def generate_yaml():
-    yaml_content = """
-        path: ../data/yolo
+    
+    base_path = os.path.abspath("data/yolo").replace("\\", "/")
+    yaml_content = f"""path: {base_path}
 
-        train: train/images
-        val: val/images
-        test: test/images
+train: {base_path}/train/images
+val: {base_path}/val/images
+test: {base_path}/test/images
 
-        names:
-        0: person   
-        1: vehicle
-        """
+names:
+  0: person
+  1: vehicle
+"""
 
     with open("data/yolo/dataset.yaml", "w") as f:
         f.write(yaml_content.strip())
