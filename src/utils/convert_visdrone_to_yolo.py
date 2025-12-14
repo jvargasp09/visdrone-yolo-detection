@@ -13,7 +13,7 @@ SPLITS = {
     "test": "VisDrone2019-DET-test-dev"
 }
 
-# Class mapping (VisDrone categories 1–10 to YOLO 0–9)
+# Class mapping (VisDrone categories 1–10 to YOLO 0–1)
 CLASS_MAPPING = {
     0: 0,   # pedestrian
     1: 0,   # people
