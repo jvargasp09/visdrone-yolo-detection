@@ -4,7 +4,7 @@ import cv2
 
 # Path to YOLO dataset
 DATASET_DIR = "data/yolo"
-SPLIT = "train"   # change to "val" or "test" if needed
+SPLIT = "train"  
 
 # Class names (must match dataset.yaml)
 CLASS_NAMES = [
