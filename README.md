@@ -29,7 +29,7 @@ The following images show qualitative inference results on the test set, highlig
 
 <p align="center">
   <img 
-    src="results/inference_outputs/0000353_02000_d_0000192.jpg" 
+    src="assets/inference_examples/example_02.jpg" 
     width="400" 
     height="auto" 
     style="display: block; margin: 0 auto;"
@@ -38,7 +38,7 @@ The following images show qualitative inference results on the test set, highlig
 
 <p align="center">
   <img 
-    src="results/inference_outputs/0000006_00611_d_0000002.jpg"  
+    src="assets/inference_examples/example_01.jpg"  
     width="400" 
     height="auto" 
     style="display: block; margin: 0 auto;"
@@ -47,7 +47,7 @@ The following images show qualitative inference results on the test set, highlig
 
 <p align="center">
   <img 
-    src="results/inference_outputs/0000272_04500_d_0000010.jpg" 
+    src="assets/inference_examples/example_03.jpg" 
     width="400" 
     height="auto" 
     style="display: block; margin: 0 auto;"
@@ -194,7 +194,7 @@ results/yolo11_visdrone/
 
 <p align="center">
   <img 
-    src="results/yolo11_visdrone/results.png" 
+    src="assets/training/results.png" 
     width="550" 
     height="auto" 
     style="display: block; margin: 0 auto;"
